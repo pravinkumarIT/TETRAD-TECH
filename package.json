@@ -1,16 +1,19 @@
 {
   "name": "tn-disaster-command-centre",
   "version": "1.0.0",
-  "description": "",
-  "main": "app.js",
+  "description": "Tamil Nadu disaster response dashboard with Fast2SMS and OmniDimension integrations",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "start": "node server.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "playwright-core": "^1.63.0"
   }

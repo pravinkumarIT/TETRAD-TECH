@@ -181,14 +181,14 @@ el.innerHTML=`<div class="aud-bar"><span>SMS <b>${audienceFor("sms").length}</b>
     <div class="c-channels">${chPill(i,"sms","SMS","c-sms")}${chPill(i,"call","Call","c-call")}${chPill(i,"wa","WhatsApp","c-wa")}${chPill(i,"mail","Mail","c-mail")}</div>
   </div>
 </div>`).join("");}
-async function apiSend(path,body){try{const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});return await r.json();}catch(e){return {ok:false,simulated:true,error:"backend not running locally — simulated"};}}
+async function apiSend(path,body){try{const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)return {...data,ok:false,error:data.error||`Request failed (HTTP ${r.status})`};return data;}catch(e){return {ok:false,error:`Backend request failed: ${e.message}`};}}
 async function mockSend(kind){let numbers=[],msg="";
 if(kind.includes("SMS")){numbers=audienceFor("sms");msg=document.getElementById("smsBody").value;}
 else if(kind.includes("WhatsApp")){numbers=audienceFor("wa");const w=document.getElementById("waBody");msg=w?w.value:"TN Alert broadcast";}
 else{numbers=contacts.map(c=>c.p);msg=kind;}
 const res=await apiSend(kind.includes("SMS")?"/api/sms-send":"/api/dispatch",kind.includes("SMS")?{numbers,message:msg,sender:document.getElementById("smsSender").value}:{contactPhones:contacts.map(c=>c.p),channels:["sms","call","whatsapp"],message:msg});
 logSms(`${kind} → SMS:${audienceFor("sms").length} Call:${audienceFor("call").length} WA:${audienceFor("wa").length} | backend: ${JSON.stringify(res).slice(0,200)}`);}
-async function dispatchToSelected(){const msg=document.getElementById("smsBody")?document.getElementById("smsBody").value:"TN Emergency alert. Help: 1070";const res=await apiSend("/api/dispatch",{contactPhones:contacts.map(c=>c.p),emails:audienceFor("mail"),channels:["sms","call","whatsapp","mail"],message:msg,sender:"TNSDMA"});logSms(`Dispatch per-user channels → ${JSON.stringify(res).slice(0,250)}`);alert("Dispatched per-user channels (see Campaign Log).");}
+async function dispatchToSelected(){const msg=document.getElementById("smsBody")?document.getElementById("smsBody").value:"TN Emergency alert. Help: 1070";const res=await apiSend("/api/dispatch",{contactPhones:contacts.map(c=>c.p),emails:audienceFor("mail"),channels:["sms","call","whatsapp","mail"],message:msg,sender:"TNSDMA"});logSms(`Dispatch per-user channels → ${JSON.stringify(res).slice(0,250)}`);alert(res.ok===false?`Dispatch failed: ${res.error||"check Campaign Log"}`:"Dispatched per-user channels (see Campaign Log).");}
 function logSms(t){const el=document.getElementById("smsLog"); if(el) el.innerHTML=`<div class="p-2 bg-green-50 rounded">✅ ${new Date().toLocaleTimeString()} — ${t}</div>`+el.innerHTML;}
 async function omniCall(){const log=document.getElementById("omniLog");
 const typed=(document.getElementById("callNums").value||"").split(",").map(s=>s.trim()).filter(Boolean);
