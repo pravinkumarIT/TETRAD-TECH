@@ -1,0 +1,19 @@
+name = "tn-disaster-command-centre"
+compatibility_date = "2026-09-01"
+pages_build_output_dir = "."
+
+# D1: npx wrangler d1 create tn-command-db  -> paste database_id below
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "tn-command-db"
+# database_id = "REPLACE_AFTER_CREATE"
+
+[vars]
+OMNIDIMENSION_API_URL = "https://omnidim.io/api/v1/calls/dispatch"
+OMNIDIMENSION_AGENT_ID = "288218"
+FLASH2SMS_API_URL = "https://www.fast2sms.com/dev/bulkV2"
+FLASH2SMS_SENDER = "TNSDMA"
+# SECRETS (never commit real values — set via secrets below):
+# wrangler secret put OMNIDIMENSION_API_KEY
+# wrangler secret put FLASH2SMS_API_KEY
+# Local dev: copy .dev.vars.example -> .dev.vars and fill keys

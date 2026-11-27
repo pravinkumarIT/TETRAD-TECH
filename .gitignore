@@ -1,0 +1,11 @@
+.dev.vars
+.dev.vars.local
+node_modules/
+.wrangler/
+wa-profile/
+gm-profile/
+users.json
+auto-reply-state.json
+auto-reply-state.json.tmp
+server_output.txt
+__pycache__/
